@@ -1,7 +1,7 @@
 # Clustering-seeded rank-opposition crow search for cloud workflows
 
 Code and results for *A Clustering-Seeded Rank-Opposition Crow Search Algorithm for Cloud Workflow Scheduling*.
-Release v1.1 is the version tied to the revised manuscript.
+Release v1.2 is the version tied to the revised manuscript.
 
 ## Code
 
@@ -26,7 +26,8 @@ Release v1.1 is the version tied to the revised manuscript.
 |---|---|---|
 | `independent_bounds.py` | Valid lower bound for independent tasks: linear relaxation of the assignment and the longest task. The `lower_bound` column of `results/e5.csv` used the mean speed in the transfer term and is not valid for heterogeneous speeds, so `analysis.py` and `figures.py` use this bound | `independent_bounds.csv` |
 | `lp_rounding.py` | Schedule rounded from the linear relaxation, which shows whether a schedule better than LPT exists | column `lp_rounded` of `independent_bounds.csv` |
-| `jump_ablation.py` | ROCS with no jump, a uniformly random destination, the least loaded VM, and the best VM, from the same seed and random stream | `jump_ablation.csv` |
+| `jump_ablation.py` | ROCS with no jump, a uniformly random destination, the least loaded VM, and the best VM, from the same seed and random stream, at 20n steps | `jump_ablation.csv` |
+| `jump_ablation_equal_decodes.py` | The same variants, each stopped after exactly as many decodes as ROCS performs in its 20n steps on the same instance | `jump_ablation_equal_decodes.csv`, `jump_ablation_equal_decodes_summary.csv` |
 | `comparators.py` | WS-SSA (Sharawy et al., Sci. Rep. 16:13402, 2026) with its own decoder, with the shared decoder, from the clustering seeds, and a local-search baseline | `comparators.csv` |
 | `equal_time.py` | Anytime traces for comparisons at equal decodes and at equal time, four processes, warm-up excluded | `equal_time.jsonl`, `equal_time_summary.csv` |
 | `budget_curves.py` | DCSA, DCSA with fixed keys, GA-dual, EZ+PCSA, and ROCS at 20n to 2000n on the small instances | `budget_curves.csv`, `budget_curves_gaps.csv` |
@@ -70,6 +71,8 @@ cd ..
 PYTHONHASHSEED=0 python3 revision/independent_bounds.py
 PYTHONHASHSEED=0 python3 revision/lp_rounding.py
 python3 revision/jump_ablation.py
+python3 revision/jump_ablation_equal_decodes.py
+python3 revision/jump_ablation_equal_decodes.py --summary
 python3 revision/comparators.py
 python3 revision/budget_curves.py
 python3 revision/cpsat_continuous.py
@@ -79,7 +82,7 @@ python3 revision/selection_policy.py
 python3 revision/end_to_end_cost.py
 ```
 
-`analysis.py`, `figures.py`, `family_stats.py`, and `selection_policy.py` need only `results/`. Every
+`analysis.py`, `figures.py`, `family_stats.py`, `selection_policy.py`, and `jump_ablation_equal_decodes.py --summary` need only `results/`. Every
 metaheuristic draws from a generator seeded with the instance seed, so a rerun reproduces the archived
 makespans exactly, and only the run times and the CP-SAT results depend on the machine. WfCommons orders
 the tasks of the Rnaseq recipe through a Python set, which is why the Rnaseq scripts require
