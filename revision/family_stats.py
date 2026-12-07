@@ -7,6 +7,7 @@ script reports, for ROCS against each opponent:
   for the pooled paired A12 and the mean improvement, 10,000 resamples, seed 0;
 - a family-level sensitivity analysis: the Wilcoxon signed-rank test on the nine family means, and the
   Friedman test with the Nemenyi critical difference on the nine family mean ranks.
+The Wilcoxon p-values here are raw. pairwise_tests.py reports them with the Holm correction.
 Run from the repository root: python revision/family_stats.py
 """
 from pathlib import Path

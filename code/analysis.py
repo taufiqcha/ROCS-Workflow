@@ -67,8 +67,8 @@ def independent_tasks():
     out(f"- GA from LPT tied with LPT: {win_tie_loss(d.GA, d.LPT)[1]} of {len(d)} runs")
     obl = [p_value(g.CSA_OBL.values, g.CSA.values) for _, g in d.groupby("dataset")]
     roj = [p_value(g.CSA_ROJ.values, g.CSA.values) for _, g in d.groupby("dataset")]
-    out(f"- CSA-OBL against CSA, p per dataset: {min(obl):.2f} to {max(obl):.2f}")
-    out(f"- CSA-ROJ against CSA, largest p per dataset: {max(roj):.2g}")
+    out(f"- CSA-OBL against CSA, raw p per dataset: {min(obl):.2f} to {max(obl):.2f}")
+    out(f"- CSA-ROJ against CSA, largest raw p per dataset: {max(roj):.2g}")
     out(f"- CSA-ROJ shorter than CSA: {int((d.CSA_ROJ < d.CSA).sum())} of {len(d)} runs")
     large = median[median.index.get_level_values("size") >= 3000]
     out(f"- Median gap to the bound from 3,000 tasks: CSA-ROJ {100 * (large.CSA_ROJ.min() - 1):.1f}% to "
@@ -166,13 +166,13 @@ def optimality_and_dual():
         f"{m} {to_opt(m).max():.1f}%" for m in ["EZ", "GA", "CSA_OBL", "EZ_GA", "EZ_PCSA", "ROCS"]))
     out("- Median gap of DCSA to the best known solution: " + ", ".join(
         f"{b} {(-gain(best, d[f'DCSA_{b}'])).median():.1f}%" for b in [20, 100, 500, 2000]))
-    out(f"- DCSA at 2000n shorter than EZ+PCSA on {int((d.DCSA_2000 < d.EZ_PCSA - 1e-6).sum())} instances "
+    out(f"- DCSA at 2000n shorter than EZ+PCSA at 20n on {int((d.DCSA_2000 < d.EZ_PCSA - 1e-6).sum())} instances "
         f"and shorter than CP-SAT on {int((d.DCSA_2000 < d.cpsat_best - 1e-6).sum())}")
     out()
     e7 = pd.read_csv(R / "e7.csv")
     out("Dual encoding at 100n, improvement over EZ")
     out()
-    out("| Method | Mean (%) | Median (%) | DCSA wins | DCSA losses | p |")
+    out("| Method | Mean (%) | Median (%) | DCSA wins | DCSA losses | p raw |")
     out("|---|---|---|---|---|---|")
     for m in ["GA_DUAL", "EZ_GA", "DCSA", "DCSA_NO_KEYS", "DCSA_NO_OBL", "ROCS", "EZ_PCSA"]:
         g = gain(e7.EZ, e7[m])

@@ -25,8 +25,8 @@ Median makespan relative to the lower bound
 - LPT within 1.5% of the bound: 10 of 15 configurations
 - ROCS from LPT shorter than LPT: 0 of 450 runs
 - GA from LPT tied with LPT: 441 of 450 runs
-- CSA-OBL against CSA, p per dataset: 0.11 to 0.28
-- CSA-ROJ against CSA, largest p per dataset: 2.6e-10
+- CSA-OBL against CSA, raw p per dataset: 0.11 to 0.28
+- CSA-ROJ against CSA, largest raw p per dataset: 2.6e-10
 - CSA-ROJ shorter than CSA: 412 of 450 runs
 - Median gap to the bound from 3,000 tasks: CSA-ROJ 0.1% to 9.5%, CSA 1.7% to 20.6%
 
@@ -89,11 +89,11 @@ Mean improvement over the best heuristic by budget
 - Median gap to the proven optimum: HEFT 5.9%, EZ 5.9%, ROCS 5.2%
 - Largest gap to the proven optimum: EZ 17.1%, GA 17.1%, CSA_OBL 17.1%, EZ_GA 17.1%, EZ_PCSA 17.1%, ROCS 17.1%
 - Median gap of DCSA to the best known solution: 20 3.0%, 100 2.7%, 500 1.8%, 2000 1.4%
-- DCSA at 2000n shorter than EZ+PCSA on 30 instances and shorter than CP-SAT on 0
+- DCSA at 2000n shorter than EZ+PCSA at 20n on 30 instances and shorter than CP-SAT on 0
 
 Dual encoding at 100n, improvement over EZ
 
-| Method | Mean (%) | Median (%) | DCSA wins | DCSA losses | p |
+| Method | Mean (%) | Median (%) | DCSA wins | DCSA losses | p raw |
 |---|---|---|---|---|---|
 | GA_DUAL | 3.81 | 0.87 | 40 | 88 | 4.39e-06 |
 | EZ_GA | 3.54 | 0.69 | 59 | 66 | 0.459 |
